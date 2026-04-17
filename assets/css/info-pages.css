@@ -1,0 +1,102 @@
+.info-page {
+    background-color: #0f0f0f;
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.info-wrapper {
+    background-color: #1a1a1a;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 14px;
+    margin-top: 120px;
+    margin-bottom: 64px;
+    padding: 32px 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.page-header-title {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 8px;
+}
+
+.page-header-subtitle {
+    color: #dedede;
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+
+.service-card {
+    background-color: #222;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 12px;
+    height: 100%;
+    text-align: center;
+    padding: 28px 20px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: #D4AF37;
+}
+
+.service-icon {
+    font-size: 2rem;
+    color: #D4AF37;
+    margin-bottom: 14px;
+}
+
+.service-title {
+    color: #D4AF37;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.service-text {
+    color: #e7e7e7;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+.policy-section {
+    padding: 18px 0 22px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.policy-section:last-child {
+    border-bottom: 0;
+    padding-bottom: 8px;
+}
+
+.section-heading {
+    color: #D4AF37;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.legal-copy {
+    color: #ececec;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+@media screen and (max-width: 768px) {
+    .info-wrapper {
+        margin-top: 95px;
+        padding: 26px 18px;
+    }
+
+    .page-header-title {
+        font-size: 1.9rem;
+    }
+}

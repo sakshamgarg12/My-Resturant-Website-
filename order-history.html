@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History | King of Spices</title>
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/help-pages.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/5289663089.js" crossorigin="anonymous"></script>
+    <script src="./assets/js/script.js" defer></script>
+    <style>
+        .history-card {
+            background: #20232b;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #ffffff;
+        }
+
+        .history-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 10px 0;
+        }
+
+        .history-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .qty-control-small {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #16181f;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            padding: 3px 8px;
+        }
+
+        .qty-btn-small {
+            width: 24px;
+            height: 24px;
+            border: 0;
+            border-radius: 50%;
+            background: #e91e63;
+            color: #ffffff;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .reorder-btn {
+            background: linear-gradient(90deg, #ff9d2e, #D4AF37);
+            color: #111111;
+            border: none;
+            font-weight: 700;
+        }
+
+        .reorder-btn:hover {
+            color: #111111;
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body class="help-page">
+    <header class="header-main">
+        <nav class="nav-main">
+            <h1 class="main-title"><a href="index.html">King of Spices</a></h1>
+            <div class="openMenu"><i class="fa-solid fa-bars" style="color: #ff9d2e;"></i></div>
+            <ul class="nav-ul">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><div class="closeMenu"><i class="fa-solid fa-xmark"></i></div></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="help-wrapper">
+            <div class="help-header">
+                <h1 class="help-title">Order History</h1>
+                <div class="help-title-line"></div>
+                <p class="muted-text mt-2 mb-0">View previous orders and quickly reorder your favorites.</p>
+            </div>
+
+            <div id="historyContainer" class="row g-3"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-row">
+            <div class="footer-col">
+                <h4 class="footer-title">company</h4>
+                <ul>
+                    <li><a href="about.html">about us</a></li>
+                    <li><a href="our-services.html">our services</a></li>
+                    <li><a href="privacy-policy.html">privacy policy</a></li>
+                    <li><a href="trademark.html">trademark</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">get help</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="delivery.html">delivery</a></li>
+                    <li><a href="returns.html">returns</a></li>
+                    <li><a href="order-status.html">order status</a></li>
+                    <li><a href="payment-options.html">payment options</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">follow us</h4>
+                <div class="social-links">
+                    <a href="#" title="FaceBook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <h3>Copyright ©️ 2023 | <a href="https://github.com/Alkaison/King-of-Spices" title="King of Spices GitHub Repo">King of Spices</a> | All rights reserved.</h3>
+        </div>
+    </footer>
+
+    <script>
+        const historyContainer = document.getElementById("historyContainer");
+        let orderHistory = getOrderHistory();
+
+        function getOrderHistory() {
+            try {
+                const raw = localStorage.getItem("kosOrderHistory");
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(parsed)) return [];
+                return parsed.map((order) => ({
+                    ...order,
+                    draftItems: (order.items || []).map((item) => ({ ...item }))
+                }));
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function renderHistory() {
+            if (!orderHistory.length) {
+                historyContainer.innerHTML = `
+                    <div class="col-12">
+                        <div class="history-card p-4 text-center">
+                            <h5 class="mb-3">You haven't ordered anything yet!</h5>
+                            <a href="index.html#menu" class="btn reorder-btn px-4">Go to Menu</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            historyContainer.innerHTML = orderHistory.map((order, orderIndex) => {
+                const itemsHtml = order.draftItems.map((item, itemIndex) => `
+                    <div class="history-item-row">
+                        <div>
+                            <div>${item.name}</div>
+                            <small class="text-secondary">Rs. ${Number(item.price).toFixed(2)} each</small>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="qty-control-small">
+                                <button class="qty-btn-small" type="button" onclick="changeOrderItemQty(${orderIndex}, ${itemIndex}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn-small" type="button" onclick="changeOrderItemQty(${orderIndex}, ${itemIndex}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+
+                const orderTotal = order.draftItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+                return `
+                    <div class="col-12">
+                        <div class="history-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0">Order Date: ${order.date || "N/A"}</h5>
+                                <span class="text-secondary">${order.id || ""}</span>
+                            </div>
+                            ${itemsHtml}
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+                                <strong>Total Price: Rs. ${orderTotal.toFixed(2)}</strong>
+                                <button class="btn reorder-btn" type="button" onclick="reorderFromHistory(${orderIndex})">Reorder</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function changeOrderItemQty(orderIndex, itemIndex, delta) {
+            const order = orderHistory[orderIndex];
+            if (!order || !order.draftItems[itemIndex]) return;
+            order.draftItems[itemIndex].qty = Math.max(0, order.draftItems[itemIndex].qty + delta);
+            renderHistory();
+        }
+
+        function reorderFromHistory(orderIndex) {
+            const order = orderHistory[orderIndex];
+            if (!order) return;
+
+            const draftItems = order.draftItems.filter((item) => item.qty > 0);
+            if (!draftItems.length) return;
+
+            const activeCart = getActiveCart();
+            draftItems.forEach((draftItem) => {
+                const existing = activeCart.find((item) => item.name === draftItem.name);
+                if (existing) {
+                    existing.qty += draftItem.qty;
+                } else {
+                    activeCart.push({
+                        name: draftItem.name,
+                        price: Number(draftItem.price),
+                        qty: draftItem.qty,
+                        image: draftItem.image || ""
+                    });
+                }
+            });
+
+            localStorage.setItem("kosCartItems", JSON.stringify(activeCart));
+            window.dispatchEvent(new Event("cart:updated"));
+            openCartDrawer();
+        }
+
+        function getActiveCart() {
+            try {
+                const raw = localStorage.getItem("kosCartItems");
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function openCartDrawer() {
+            const cartOffcanvas = document.getElementById("cartOffcanvas");
+            if (cartOffcanvas && window.bootstrap && window.bootstrap.Offcanvas) {
+                window.bootstrap.Offcanvas.getOrCreateInstance(cartOffcanvas).show();
+                return;
+            }
+
+            const cartTrigger = document.querySelector(".cart-trigger");
+            if (cartTrigger) cartTrigger.click();
+        }
+
+        window.changeOrderItemQty = changeOrderItemQty;
+        window.reorderFromHistory = reorderFromHistory;
+        renderHistory();
+    </script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Order | King of Spices</title>
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/help-pages.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/5289663089.js" crossorigin="anonymous"></script>
+    <script src="./assets/js/script.js" defer></script>
+    <style>
+        .review-cart-item {
+            background: #20232b;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #16181f;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            padding: 4px 8px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 50%;
+            background: #e91e63;
+            color: #ffffff;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .upsell-strip {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .upsell-card {
+            min-width: 170px;
+            background: #20232b;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .upsell-img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .accent-btn {
+            background: #e91e63;
+            color: #ffffff;
+            border: none;
+        }
+
+        .accent-btn:hover {
+            background: #c2185b;
+            color: #ffffff;
+        }
+
+        .confirm-order-btn {
+            background: linear-gradient(90deg, #ff9d2e, #e91e63);
+            color: #ffffff;
+            border: none;
+        }
+
+        .confirm-order-btn:hover {
+            color: #ffffff;
+            opacity: 0.95;
+        }
+
+        .payment-option {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            background: #181b22;
+        }
+
+        .payment-panel {
+            display: none;
+            background: #16181f;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0 14px;
+        }
+
+        .payment-panel.active {
+            display: block;
+        }
+
+        .available-coupons {
+            background: #181b22;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 14px;
+        }
+
+        .coupon-chip {
+            border: 1px dashed rgba(255, 157, 46, 0.6);
+            background: rgba(255, 157, 46, 0.12);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 8px 10px;
+            width: 100%;
+            text-align: left;
+            margin-top: 8px;
+        }
+
+        .coupon-chip strong {
+            color: #ff9d2e;
+        }
+    </style>
+</head>
+<body class="help-page">
+    <header class="header-main">
+        <nav class="nav-main">
+            <h1 class="main-title"><a href="index.html">King of Spices</a></h1>
+            <div class="openMenu"><i class="fa-solid fa-bars" style="color: #ff9d2e;"></i></div>
+            <ul class="nav-ul">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><div class="closeMenu"><i class="fa-solid fa-xmark"></i></div></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="help-wrapper">
+            <div class="help-header">
+                <h1 class="help-title">Review Order</h1>
+                <div class="help-title-line"></div>
+                <p class="muted-text mt-2 mb-0">Review your cart, add extras, and apply coupons before checkout.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-lg-7">
+                    <div id="cart-items"></div>
+
+                    <div class="theme-card p-3 mt-3">
+                        <h5 class="mb-3">Complete your meal?</h5>
+                        <div class="upsell-strip" id="upsell-strip"></div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="theme-card p-4">
+                        <label for="couponCode" class="form-label">Apply Coupon</label>
+                        <div class="input-group mb-2">
+                            <input id="couponCode" class="form-control theme-input" placeholder="Enter coupon code">
+                            <button id="applyCouponBtn" class="btn accent-btn" type="button">Apply</button>
+                        </div>
+                        <p id="couponMessage" class="small mb-3"></p>
+                        <div class="available-coupons">
+                            <p class="mb-1 fw-semibold">Available Coupons</p>
+                            <button class="coupon-chip" type="button" data-coupon-code="SAVE10">
+                                <strong>SAVE10</strong> - Get 10% off on subtotal
+                            </button>
+                            <button class="coupon-chip" type="button" data-coupon-code="SPICE5">
+                                <strong>SPICE5</strong> - Flat Rs. 5 off (coming soon)
+                            </button>
+                        </div>
+
+                        <h5 class="mb-3">Bill Details</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Item Total</span>
+                            <span id="itemTotal">Rs. 0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Platform Fee</span>
+                            <span>Rs. 5.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Delivery Partner Fee</span>
+                            <span>Rs. 25.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Coupon Discount</span>
+                            <span id="discountLine">- Rs. 0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Taxes & Charges (5% GST)</span>
+                            <span id="gstLine">Rs. 0.00</span>
+                        </div>
+                        <hr class="border-secondary">
+                        <div class="d-flex justify-content-between">
+                            <strong class="fs-5">Grand Total</strong>
+                            <strong class="fs-5" id="grandTotal">Rs. 0.00</strong>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5 class="mb-3">Payment Method</h5>
+
+                            <label class="payment-option w-100">
+                                <input type="radio" name="paymentMethod" value="upi" class="form-check-input me-2">
+                                UPI
+                            </label>
+                            <div id="upiPanel" class="payment-panel">
+                                <label for="upiInput" class="form-label mb-1">Enter UPI ID or Mobile Number</label>
+                                <input id="upiInput" type="text" class="form-control theme-input" placeholder="example@upi or 9876543210">
+                            </div>
+
+                            <label class="payment-option w-100">
+                                <input type="radio" name="paymentMethod" value="cod" class="form-check-input me-2">
+                                Cash on Delivery
+                            </label>
+                            <div id="codPanel" class="payment-panel">
+                                <p class="mb-0 text-warning">Your order is nearby, so please keep the bill amount ready now for better delivery.</p>
+                            </div>
+
+                            <label class="payment-option w-100">
+                                <input type="radio" name="paymentMethod" value="card" class="form-check-input me-2">
+                                Credit / Debit Card
+                            </label>
+                            <div id="cardPanel" class="payment-panel">
+                                <div class="mb-2">
+                                    <label for="cardNumber" class="form-label mb-1">Card Number</label>
+                                    <input id="cardNumber" type="text" maxlength="19" class="form-control theme-input" placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label for="cardExpiry" class="form-label mb-1">Expiry (MM/YY)</label>
+                                        <input id="cardExpiry" type="text" maxlength="5" class="form-control theme-input" placeholder="12/28">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="cardCvv" class="form-label mb-1">CVV</label>
+                                        <input id="cardCvv" type="password" maxlength="4" class="form-control theme-input" placeholder="123">
+                                    </div>
+                                </div>
+                                <button id="verifyCardBtn" type="button" class="btn confirm-order-btn mt-3">Varify</button>
+                                <p id="cardVerifyMessage" class="small mb-0 mt-2"></p>
+                            </div>
+                        </div>
+
+                        <button id="confirmOrderBtn" type="button" class="btn confirm-order-btn w-100 mt-4 py-2 fw-bold">
+                            Confirm Order
+                        </button>
+                        <p id="orderStatusMessage" class="small mt-3 mb-0"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-row">
+            <div class="footer-col">
+                <h4 class="footer-title">company</h4>
+                <ul>
+                    <li><a href="about.html">about us</a></li>
+                    <li><a href="our-services.html">our services</a></li>
+                    <li><a href="privacy-policy.html">privacy policy</a></li>
+                    <li><a href="trademark.html">trademark</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">get help</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="delivery.html">delivery</a></li>
+                    <li><a href="returns.html">returns</a></li>
+                    <li><a href="order-status.html">order status</a></li>
+                    <li><a href="payment-options.html">payment options</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">follow us</h4>
+                <div class="social-links">
+                    <a href="#" title="FaceBook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <h3>Copyright ©️ 2023 | <a href="https://github.com/Alkaison/King-of-Spices" title="King of Spices GitHub Repo">King of Spices</a> | All rights reserved.</h3>
+        </div>
+    </footer>
+
+    <script>
+        const platformFee = 5;
+        const deliveryFee = 25;
+        const gstRate = 0.05;
+
+        const cartItems = [
+            { id: "item1", name: "Veg Pizza", price: 199, qty: 1 },
+            { id: "item2", name: "French Fry", price: 149, qty: 1 },
+            { id: "item3", name: "Cold Coffee", price: 99, qty: 1 }
+        ];
+
+        const upsellItems = [
+            { id: "up1", name: "Coke", price: 60, img: "./assets/images/Soft_DRinks.png", qty: 0 },
+            { id: "up2", name: "Garlic Bread", price: 90, img: "./assets/images/Veg_pizza.png", qty: 0 },
+            { id: "up3", name: "Extra Dip", price: 35, img: "./assets/images/French_Fries.png", qty: 0 }
+        ];
+
+        let couponApplied = false;
+
+        const cartWrap = document.getElementById("cart-items");
+        const upsellWrap = document.getElementById("upsell-strip");
+        const couponMessage = document.getElementById("couponMessage");
+        const couponInput = document.getElementById("couponCode");
+        const orderStatusMessage = document.getElementById("orderStatusMessage");
+        const couponChips = document.querySelectorAll("[data-coupon-code]");
+        const paymentRadios = document.querySelectorAll("input[name='paymentMethod']");
+        const upiPanel = document.getElementById("upiPanel");
+        const codPanel = document.getElementById("codPanel");
+        const cardPanel = document.getElementById("cardPanel");
+        const upiInput = document.getElementById("upiInput");
+        const cardNumber = document.getElementById("cardNumber");
+        const cardExpiry = document.getElementById("cardExpiry");
+        const cardCvv = document.getElementById("cardCvv");
+        const verifyCardBtn = document.getElementById("verifyCardBtn");
+        const cardVerifyMessage = document.getElementById("cardVerifyMessage");
+        let cardVerified = false;
+
+        function formatCurrency(value) {
+            return "Rs. " + value.toFixed(2);
+        }
+
+        function renderCart() {
+            cartWrap.innerHTML = cartItems.map((item) => `
+                <div class="review-cart-item">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <h6 class="mb-1">${item.name}</h6>
+                            <p class="mb-0 muted-text">Rs. ${item.price.toFixed(2)} each</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="qty-control">
+                                <button class="qty-btn" type="button" onclick="changeQty('${item.id}', -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" type="button" onclick="changeQty('${item.id}', 1)">+</button>
+                            </div>
+                            <strong>Rs. ${(item.qty * item.price).toFixed(2)}</strong>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderUpsell() {
+            upsellWrap.innerHTML = upsellItems.map((item) => `
+                <div class="upsell-card">
+                    <img src="${item.img}" alt="${item.name}" class="upsell-img">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-semibold">${item.name}</div>
+                            <small class="muted-text">Rs. ${item.price.toFixed(2)}</small>
+                        </div>
+                        <button class="btn btn-sm accent-btn" type="button" onclick="addUpsell('${item.id}')">+</button>
+                    </div>
+                    <small class="d-block mt-2 muted-text">Added: ${item.qty}</small>
+                </div>
+            `).join("");
+        }
+
+        function calculateTotals() {
+            const baseSubtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const upsellSubtotal = upsellItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const subtotal = baseSubtotal + upsellSubtotal;
+            const discount = couponApplied ? subtotal * 0.10 : 0;
+            const taxableSubtotal = Math.max(subtotal - discount, 0);
+            const gst = taxableSubtotal * gstRate;
+            const grandTotal = taxableSubtotal + platformFee + deliveryFee + gst;
+
+            document.getElementById("itemTotal").textContent = formatCurrency(subtotal);
+            document.getElementById("discountLine").textContent = "- " + formatCurrency(discount);
+            document.getElementById("gstLine").textContent = formatCurrency(gst);
+            document.getElementById("grandTotal").textContent = formatCurrency(grandTotal);
+
+            return { subtotal, discount, grandTotal };
+        }
+
+        function rerenderAll() {
+            renderCart();
+            renderUpsell();
+            calculateTotals();
+            persistCartState();
+        }
+
+        function changeQty(id, delta) {
+            const item = cartItems.find((entry) => entry.id === id);
+            if (!item) return;
+            item.qty = Math.max(0, item.qty + delta);
+            rerenderAll();
+        }
+
+        function addUpsell(id) {
+            const item = upsellItems.find((entry) => entry.id === id);
+            if (!item) return;
+            item.qty += 1;
+            rerenderAll();
+        }
+
+        function applyCoupon() {
+            const code = couponInput.value.trim().toUpperCase();
+            const totalsBeforeCoupon = calculateTotals();
+
+            if (code === "SAVE10") {
+                couponApplied = true;
+                const totalsAfterCoupon = calculateTotals();
+                couponMessage.className = "small mb-3 text-success";
+                couponMessage.textContent = "Coupon Applied! You saved " + formatCurrency(totalsAfterCoupon.discount) + ".";
+            } else {
+                couponApplied = false;
+                calculateTotals();
+                couponMessage.className = "small mb-3 text-danger";
+                couponMessage.textContent = "Invalid Code";
+            }
+
+            if (totalsBeforeCoupon.subtotal <= 0) {
+                couponMessage.className = "small mb-3 text-danger";
+                couponMessage.textContent = "Add items to apply a coupon.";
+                couponApplied = false;
+                calculateTotals();
+            }
+        }
+
+        document.getElementById("applyCouponBtn").addEventListener("click", applyCoupon);
+        document.getElementById("confirmOrderBtn").addEventListener("click", confirmOrder);
+        verifyCardBtn.addEventListener("click", verifyCardDetails);
+        couponChips.forEach((chip) => {
+            chip.addEventListener("click", () => {
+                couponInput.value = chip.dataset.couponCode;
+                if (chip.dataset.couponCode === "SPICE5") {
+                    couponMessage.className = "small mb-3 text-warning";
+                    couponMessage.textContent = "SPICE5 is coming soon. Please use SAVE10 right now.";
+                    return;
+                }
+                applyCoupon();
+            });
+        });
+        paymentRadios.forEach((radio) => {
+            radio.addEventListener("change", handlePaymentMethodChange);
+        });
+
+        window.changeQty = changeQty;
+        window.addUpsell = addUpsell;
+
+        function persistCartState() {
+            const allItems = [...cartItems, ...upsellItems]
+                .filter((item) => item.qty > 0)
+                .map((item) => ({
+                    name: item.name,
+                    price: item.price,
+                    qty: item.qty
+                }));
+            localStorage.setItem("kosCartItems", JSON.stringify(allItems));
+            window.dispatchEvent(new Event("cart:updated"));
+        }
+
+        function confirmOrder() {
+            const totals = calculateTotals();
+
+            if (totals.subtotal <= 0) {
+                orderStatusMessage.className = "small mt-3 mb-0 text-danger";
+                orderStatusMessage.textContent = "Your cart is empty. Add items before confirming your order.";
+                return;
+            }
+
+            const paymentValidation = validatePaymentBeforeConfirm();
+            if (!paymentValidation.ok) {
+                orderStatusMessage.className = "small mt-3 mb-0 text-danger";
+                orderStatusMessage.textContent = paymentValidation.message;
+                return;
+            }
+
+            const finalAmount = document.getElementById("grandTotal").textContent;
+            orderStatusMessage.className = "small mt-3 mb-0 text-success";
+            orderStatusMessage.textContent = `Order confirmed successfully! Payable amount: ${finalAmount}. Redirecting...`;
+
+            const orderedItems = [...cartItems, ...upsellItems]
+                .filter((item) => item.qty > 0)
+                .map((item) => ({
+                    name: item.name,
+                    price: item.price,
+                    qty: item.qty,
+                    image: item.img || ""
+                }));
+            saveOrderToHistory(orderedItems, totals.grandTotal);
+
+            cartItems.forEach((item) => {
+                item.qty = 0;
+            });
+            upsellItems.forEach((item) => {
+                item.qty = 0;
+            });
+
+            couponApplied = false;
+            couponInput.value = "";
+            couponMessage.textContent = "";
+
+            persistCartState();
+            rerenderAll();
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1200);
+        }
+
+        function saveOrderToHistory(items, totalAmount) {
+            const historyRaw = localStorage.getItem("kosOrderHistory");
+            const history = historyRaw ? JSON.parse(historyRaw) : [];
+            const newOrder = {
+                id: "ORD-" + Date.now(),
+                date: new Date().toLocaleString(),
+                items,
+                total: Number(totalAmount.toFixed(2))
+            };
+            history.unshift(newOrder);
+            localStorage.setItem("kosOrderHistory", JSON.stringify(history.slice(0, 20)));
+        }
+
+        function handlePaymentMethodChange() {
+            const selected = getSelectedPaymentMethod();
+            upiPanel.classList.toggle("active", selected === "upi");
+            codPanel.classList.toggle("active", selected === "cod");
+            cardPanel.classList.toggle("active", selected === "card");
+
+            orderStatusMessage.textContent = "";
+            if (selected !== "card") {
+                cardVerifyMessage.textContent = "";
+            }
+        }
+
+        function getSelectedPaymentMethod() {
+            const selectedRadio = [...paymentRadios].find((radio) => radio.checked);
+            return selectedRadio ? selectedRadio.value : "";
+        }
+
+        function verifyCardDetails() {
+            const number = cardNumber.value.replace(/\s+/g, "");
+            const expiry = cardExpiry.value.trim();
+            const cvv = cardCvv.value.trim();
+            const isNumberValid = /^\d{16}$/.test(number);
+            const isExpiryValid = /^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry);
+            const isCvvValid = /^\d{3,4}$/.test(cvv);
+
+            if (isNumberValid && isExpiryValid && isCvvValid) {
+                cardVerified = true;
+                cardVerifyMessage.className = "small mb-0 mt-2 text-success";
+                cardVerifyMessage.textContent = "Card details verified successfully.";
+            } else {
+                cardVerified = false;
+                cardVerifyMessage.className = "small mb-0 mt-2 text-danger";
+                cardVerifyMessage.textContent = "Please enter valid card details before verification.";
+            }
+        }
+
+        function validatePaymentBeforeConfirm() {
+            const method = getSelectedPaymentMethod();
+            if (!method) {
+                return { ok: false, message: "Please select a payment method before confirming your order." };
+            }
+
+            if (method === "upi") {
+                const upiValue = upiInput.value.trim();
+                const isUpiId = /^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}$/.test(upiValue);
+                const isPhone = /^\d{10}$/.test(upiValue);
+                if (!isUpiId && !isPhone) {
+                    return { ok: false, message: "Enter a valid UPI ID or 10-digit mobile number." };
+                }
+            }
+
+            if (method === "card" && !cardVerified) {
+                return { ok: false, message: "Please verify your card details before confirming the order." };
+            }
+
+            return { ok: true, message: "" };
+        }
+
+        rerenderAll();
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint & Returns | King of Spices</title>
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/help-pages.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/5289663089.js" crossorigin="anonymous"></script>
+    <script src="./assets/js/script.js" defer></script>
+</head>
+<body class="help-page">
+    <header class="header-main">
+        <nav class="nav-main">
+            <h1 class="main-title"><a href="index.html">King of Spices</a></h1>
+            <div class="openMenu"><i class="fa-solid fa-bars" style="color: #ff9d2e;"></i></div>
+            <ul class="nav-ul">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><div class="closeMenu"><i class="fa-solid fa-xmark"></i></div></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="help-wrapper">
+            <div class="help-header">
+                <h1 class="help-title">Complaint & Returns</h1>
+                <div class="help-title-line"></div>
+                <p class="muted-text mt-2 mb-0">Raise a ticket and our support team will resolve it quickly.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="theme-card p-4">
+                        <form id="complaint-form" novalidate>
+                            <div class="mb-3">
+                                <label for="orderId" class="form-label">Order ID</label>
+                                <select id="orderId" class="form-select theme-input" required>
+                                    <option value="">Select a recent order</option>
+                                    <option value="KS-49021">KS-49021</option>
+                                    <option value="KS-49018">KS-49018</option>
+                                    <option value="KS-49010">KS-49010</option>
+                                    <option value="KS-49003">KS-49003</option>
+                                </select>
+                                <div class="invalid-feedback">Please select an Order ID.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="issueType" class="form-label">Issue Type</label>
+                                <select id="issueType" class="form-select theme-input">
+                                    <option>Wrong Item</option>
+                                    <option>Cold Food</option>
+                                    <option>Damaged</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="issueImage" class="form-label">Upload Photo Evidence</label>
+                                <input id="issueImage" type="file" class="form-control theme-input" accept="image/*">
+                            </div>
+
+                            <button class="btn btn-warning" type="submit">Submit Ticket</button>
+                        </form>
+
+                        <div id="ticket-success" class="alert alert-success mt-4 d-none" role="alert"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-row">
+            <div class="footer-col">
+                <h4 class="footer-title">company</h4>
+                <ul>
+                    <li><a href="about.html">about us</a></li>
+                    <li><a href="our-services.html">our services</a></li>
+                    <li><a href="privacy-policy.html">privacy policy</a></li>
+                    <li><a href="trademark.html">trademark</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">get help</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="delivery.html">delivery</a></li>
+                    <li><a href="returns.html">returns</a></li>
+                    <li><a href="order-status.html">order status</a></li>
+                    <li><a href="payment-options.html">payment options</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">follow us</h4>
+                <div class="social-links">
+                    <a href="#" title="FaceBook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <h3>Copyright ©️ 2023 | <a href="https://github.com/Alkaison/King-of-Spices" title="King of Spices GitHub Repo">King of Spices</a> | All rights reserved.</h3>
+        </div>
+    </footer>
+
+    <script>
+        const complaintForm = document.getElementById("complaint-form");
+        const orderId = document.getElementById("orderId");
+        const successBox = document.getElementById("ticket-success");
+
+        complaintForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            orderId.classList.remove("is-invalid");
+
+            if (!orderId.value) {
+                orderId.classList.add("is-invalid");
+                return;
+            }
+
+            const ref = "TKT-" + Math.floor(100000 + Math.random() * 900000);
+            successBox.textContent = `Ticket Raised successfully. Reference Number: ${ref}`;
+            successBox.classList.remove("d-none");
+            complaintForm.reset();
+        });
+    </script>
+</body>
+</html>

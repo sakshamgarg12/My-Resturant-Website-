@@ -1,0 +1,152 @@
+.header-img {
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(15, 17, 22, 0.84), rgba(15, 17, 22, 0.9)), url("../images/main_bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-bottom: 40px;
+}
+
+.container {
+    padding-top: 110px;
+    color: #f5f5f5;
+}
+
+.container > h2 {
+    margin-top: 0;
+    font-size: 2.2rem;
+    text-align: center;
+    color: #ffffff;
+}
+
+.container > h2 span {
+    color: #FF9D2E;
+}
+
+.reservation-details {
+    max-width: 860px;
+    margin: 14px auto 28px;
+    text-align: center;
+    padding: 0 16px;
+    line-height: 1.8;
+    color: #d5d9e2;
+}
+
+.reservation-details h2 {
+    margin: 16px 0 6px;
+    color: #D4AF37;
+    font-size: 1.5rem;
+}
+
+.table-container {
+    max-width: 760px;
+    margin: 0 auto;
+    border-radius: 14px;
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 22px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+
+.table-container h2 {
+    color: #D4AF37;
+    font-size: 30px;
+    margin: 8px 0 20px;
+    padding-bottom: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(233, 30, 99, 0.55);
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 0;
+}
+
+.input-box {
+    width: 48%;
+}
+
+.input-box label {
+    display: block;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: #11141b;
+    color: #ffffff;
+    outline: none;
+    color-scheme: dark;
+}
+
+.input-box input::placeholder {
+    color: #95a0b2;
+}
+
+.input-box input:focus {
+    border-color: #FF9D2E;
+}
+
+.input-box input:-webkit-autofill,
+.input-box input:-webkit-autofill:hover,
+.input-box input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #11141b inset;
+    box-shadow: 0 0 0 1000px #11141b inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.input-box input[type="date"]::-webkit-calendar-picker-indicator,
+.input-box input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(0.9);
+    cursor: pointer;
+}
+
+.button-container {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.button-container button {
+    width: 100%;
+    padding: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff9d2e, #e91e63);
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.button-container button:hover {
+    opacity: 0.94;
+}
+
+@media screen and (max-width: 700px) {
+    .container {
+        padding-top: 90px;
+    }
+
+    .container > h2 {
+        font-size: 1.8rem;
+    }
+
+    .input-box {
+        width: 100%;
+    }
+
+    .table-container {
+        margin: 0 14px;
+        padding: 18px 14px;
+    }
+}
